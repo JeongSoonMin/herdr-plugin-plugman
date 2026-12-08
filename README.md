@@ -29,7 +29,7 @@ command = "jeongsoonmin.plugman.open"
 description = "Plugman split pane"
 ```
 
-> Note: `jeongsoonmin.plugman.open` opens Plugman in a right-hand split pane by default (use `jeongsoonmin.plugman.open-popup` for a modal popup). `herdr plugin install` does not automatically register keybindings, so after adding the block above to `~/.config/herdr/config.toml`, run `herdr server reload-config` (or press `prefix+shift+r`), or invoke directly without a keybinding via `herdr plugin action invoke jeongsoonmin.plugman.open`.
+> Note: `jeongsoonmin.plugman.open` opens Plugman in a bottom split pane by default (use `jeongsoonmin.plugman.open-popup` for a modal popup). `herdr plugin install` does not automatically register keybindings, so after adding the block above to `~/.config/herdr/config.toml`, run `herdr server reload-config` (or press `prefix+shift+r`), or invoke directly without a keybinding via `herdr plugin action invoke jeongsoonmin.plugman.open`.
 
 ## Keybindings (Inside TUI)
 

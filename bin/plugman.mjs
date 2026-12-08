@@ -10,6 +10,7 @@ import {
   enterAltScreen,
   leaveAltScreen,
   padRight,
+  truncateAnsi,
   truncatePlain,
 } from "../lib/ansi.mjs";
 import { checkPluginUpdate, discoverMarketplace } from "../lib/github.mjs";
@@ -128,7 +129,7 @@ function buildLines(cols, rows) {
 
   const lines = [
     `${BOLD}${FG.brightWhite} Plugman${RESET}${tabBar}${updBadge}${filterBadge}`,
-    `${FG.gray}${"─".repeat(Math.max(20, cols))}${RESET}`,
+    `${FG.gray}${"─".repeat(Math.max(1, cols))}${RESET}`,
   ];
 
   if (state.tab === "installed") {
@@ -137,7 +138,8 @@ function buildLines(cols, rows) {
     } else if (visible.length === 0) {
       lines.push(` ${DIM}${state.plugins.length ? "No plugins match filter." : "No Herdr plugins installed yet. Press [2] to discover or [i] to install."}${RESET}`);
     } else {
-      const listHeight = Math.max(4, rows - 9);
+      const showDetail = rows >= 10;
+      const listHeight = Math.max(1, rows - (showDetail ? 8 : 5));
       const start = Math.max(0, Math.min(state.selectedIdx - Math.floor(listHeight / 2), visible.length - listHeight));
       const slice = visible.slice(start, start + listHeight);
 
@@ -163,20 +165,22 @@ function buildLines(cols, rows) {
         );
       }
 
-      const selected = visible[state.selectedIdx];
-      while (lines.length < rows - 6) lines.push("");
-      lines.push(`${FG.gray}${"─".repeat(Math.max(20, cols))}${RESET}`);
-      if (selected) {
-        const upd = state.updatesById[selected.pluginId];
-        const actNames = selected.actions.map((a) => a.id).join(", ") || "none";
-        lines.push(
-          ` ${BOLD}${selected.name}${RESET} ${DIM}(${selected.pluginId}) · ${selected.enabled ? "enabled" : "disabled"} · actions: ${actNames}${RESET}`
-        );
-        if (upd?.status === "outdated" && upd.incomingCommits.length) {
-          const top = upd.incomingCommits[0];
-          lines.push(` ${FG.yellow}Update:${RESET} ${top.sha} ${truncatePlain(top.message, cols - 18)}`);
-        } else {
-          lines.push(` ${DIM}${truncatePlain(selected.description || "No description", cols - 2)}${RESET}`);
+      if (showDetail) {
+        const selected = visible[state.selectedIdx];
+        while (lines.length < rows - 6) lines.push("");
+        lines.push(`${FG.gray}${"─".repeat(Math.max(1, cols))}${RESET}`);
+        if (selected) {
+          const upd = state.updatesById[selected.pluginId];
+          const actNames = selected.actions.map((a) => a.id).join(", ") || "none";
+          lines.push(
+            ` ${BOLD}${selected.name}${RESET} ${DIM}(${selected.pluginId}) · ${selected.enabled ? "enabled" : "disabled"} · actions: ${actNames}${RESET}`
+          );
+          if (upd?.status === "outdated" && upd.incomingCommits.length) {
+            const top = upd.incomingCommits[0];
+            lines.push(` ${FG.yellow}Update:${RESET} ${top.sha} ${truncatePlain(top.message, cols - 18)}`);
+          } else {
+            lines.push(` ${DIM}${truncatePlain(selected.description || "No description", cols - 2)}${RESET}`);
+          }
         }
       }
     }
@@ -187,7 +191,7 @@ function buildLines(cols, rows) {
     } else if (state.discoverItems.length === 0) {
       lines.push(` ${DIM}No repositories found.${RESET}`);
     } else {
-      const listHeight = Math.max(4, rows - 8);
+      const listHeight = Math.max(1, rows - 5);
       const start = Math.max(0, Math.min(state.selectedDiscoverIdx - Math.floor(listHeight / 2), state.discoverItems.length - listHeight));
       const slice = state.discoverItems.slice(start, start + listHeight);
 
@@ -209,7 +213,7 @@ function buildLines(cols, rows) {
   }
 
   while (lines.length < rows - 3) lines.push("");
-  lines.push(`${FG.gray}${"─".repeat(Math.max(20, cols))}${RESET}`);
+  lines.push(`${FG.gray}${"─".repeat(Math.max(1, cols))}${RESET}`);
 
   if (state.prompt) {
     if (state.prompt.kind === "confirm") {
@@ -239,7 +243,7 @@ if (ONCE) {
   } else {
     const cols = process.stdout.columns || Number(process.env.COLUMNS) || 88;
     const rows = process.stdout.rows || Number(process.env.LINES) || 26;
-    console.log(buildLines(cols, rows).join("\n"));
+    console.log(buildLines(cols, rows).slice(0, rows).map((l) => truncateAnsi(l, cols)).join("\n"));
   }
   process.exit(0);
 }
@@ -247,7 +251,7 @@ if (ONCE) {
 function render() {
   const cols = process.stdout.columns || 88;
   const rows = process.stdout.rows || 30;
-  drawScreen(buildLines(cols, rows), rows);
+  drawScreen(buildLines(cols, rows), rows, cols);
 }
 
 function cleanupAndExit(code = 0) {
