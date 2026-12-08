@@ -1,6 +1,6 @@
 id = "jeongsoonmin.plugman"
 name = "Plugman"
-version = "0.1.0"
+version = "0.2.0"
 min_herdr_version = "0.7.4"
 description = "Interactive Herdr TUI plugin manager: list installed plugins, check for GitHub updates, update, enable/disable, uninstall, and discover community herdr-plugin packages."
 platforms = ["macos", "linux"]
@@ -13,8 +13,26 @@ width = 88
 height = 30
 command = ["bash", "-c", "exec node \"$HERDR_PLUGIN_ROOT/bin/plugman.mjs\""]
 
+[[panes]]
+id = "split"
+title = "Plugman"
+placement = "split"
+command = ["bash", "-c", "exec node \"$HERDR_PLUGIN_ROOT/bin/plugman.mjs\""]
+
 [[actions]]
 id = "open"
-title = "Open Plugman (Plugin Manager)"
+title = "Open Plugman Split Pane"
+contexts = ["workspace"]
+command = ["bash", "-c", "exec \"${HERDR_BIN_PATH:-herdr}\" plugin pane open --plugin jeongsoonmin.plugman --entrypoint split --placement split --direction right --focus"]
+
+[[actions]]
+id = "open-split"
+title = "Open Plugman Split Pane"
+contexts = ["workspace"]
+command = ["bash", "-c", "exec \"${HERDR_BIN_PATH:-herdr}\" plugin pane open --plugin jeongsoonmin.plugman --entrypoint split --placement split --direction right --focus"]
+
+[[actions]]
+id = "open-popup"
+title = "Open Plugman Popup"
 contexts = ["workspace"]
 command = ["bash", "-c", "exec \"${HERDR_BIN_PATH:-herdr}\" plugin pane open --plugin jeongsoonmin.plugman --entrypoint manager --placement popup --focus"]

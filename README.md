@@ -26,10 +26,10 @@ herdr plugin install JeongSoonMin/herdr-plugin-plugman
 key = "prefix+shift+e"
 type = "plugin_action"
 command = "jeongsoonmin.plugman.open"
-description = "Open Plugman (Plugin Manager)"
+description = "Plugman split pane"
 ```
 
-> Note: `herdr plugin install` does not automatically register keybindings. After adding the block above to `~/.config/herdr/config.toml`, run `herdr server reload-config` (or press `prefix+shift+r`), or invoke directly without a keybinding via `herdr plugin action invoke jeongsoonmin.plugman.open`.
+> Note: `jeongsoonmin.plugman.open` opens Plugman in a right-hand split pane by default (use `jeongsoonmin.plugman.open-popup` for a modal popup). `herdr plugin install` does not automatically register keybindings, so after adding the block above to `~/.config/herdr/config.toml`, run `herdr server reload-config` (or press `prefix+shift+r`), or invoke directly without a keybinding via `herdr plugin action invoke jeongsoonmin.plugman.open`.
 
 ## Keybindings (Inside TUI)
 

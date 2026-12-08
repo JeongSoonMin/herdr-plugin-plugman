@@ -498,5 +498,7 @@ if (process.stdin.isTTY) {
   });
 }
 
+process.stdout.on("resize", () => render());
+
 await reloadPlugins();
 render();
