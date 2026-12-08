@@ -127,7 +127,7 @@ function buildLines(cols, rows) {
         : "";
 
   const lines = [
-    `${BOLD}${FG.brightWhite} Modman${RESET}${tabBar}${updBadge}${filterBadge}`,
+    `${BOLD}${FG.brightWhite} Plugman${RESET}${tabBar}${updBadge}${filterBadge}`,
     `${FG.gray}${"─".repeat(Math.max(20, cols))}${RESET}`,
   ];
 
@@ -226,8 +226,8 @@ function buildLines(cols, rows) {
 
   const help =
     state.tab === "installed"
-      ? "[↑↓] select · [space] on/off · [c] check · [u] update · [U] all · [i] install · [x] remove · [o] open · [/] filter · [q] quit"
-      : "[↑↓] select · [i/Enter] install · [o] open repo · [/] search · [r] reload · [1/2] tabs · [q] quit";
+      ? "[↑↓] nav · [space] on/off · [c] chk · [u/U] upd · [i] inst · [x] rm · [o] · [q]"
+      : "[↑↓] nav · [i/Enter] install · [o] open · [/] search · [r] reload · [1/2] · [q]";
   lines.push(` ${DIM}${truncatePlain(help, cols - 2)}${RESET}`);
   return lines;
 }
@@ -237,8 +237,8 @@ if (ONCE) {
   if (JSON_OUT) {
     console.log(JSON.stringify({ plugins: state.plugins, error: state.error }, null, 2));
   } else {
-    const cols = process.stdout.columns || 88;
-    const rows = process.stdout.rows || 26;
+    const cols = process.stdout.columns || Number(process.env.COLUMNS) || 88;
+    const rows = process.stdout.rows || Number(process.env.LINES) || 26;
     console.log(buildLines(cols, rows).join("\n"));
   }
   process.exit(0);

@@ -1,8 +1,10 @@
-# herdr-plugin-modman
+# herdr-plugin-plugman
 
-Interactive TUI plugin manager (`Modman`) for [Herdr](https://herdr.dev) TUI plugins (`herdr plugin`).
+Interactive TUI plugin manager (`Plugman`) for [Herdr](https://herdr.dev) TUI plugins (`herdr plugin`).
 
 Manage installed & locally linked Herdr TUI plugins from a popup: list plugins, check GitHub commits for updates, update single or all outdated plugins, enable/disable, install from `owner/repo`, uninstall/unlink, and browse community `topic:herdr-plugin` repositories.
+
+![Plugman](preview.png)
 
 > Looking for the Herdr Desktop (`herdr-app`) mod manager? See [`JeongSoonMin/herdr-modman`](https://github.com/JeongSoonMin/herdr-modman).
 
@@ -14,7 +16,7 @@ Manage installed & locally linked Herdr TUI plugins from a popup: list plugins, 
 ## Install
 
 ```sh
-herdr plugin install JeongSoonMin/herdr-plugin-modman
+herdr plugin install JeongSoonMin/herdr-plugin-plugman
 ```
 
 ### Keybinding (`~/.config/herdr/config.toml`)
@@ -23,8 +25,8 @@ herdr plugin install JeongSoonMin/herdr-plugin-modman
 [[keys.command]]
 key = "prefix+x"
 type = "plugin_action"
-command = "jeongsoonmin.modman.open"
-description = "Open Modman (Plugin Manager)"
+command = "jeongsoonmin.plugman.open"
+description = "Open Plugman (Plugin Manager)"
 ```
 
 ## Keybindings (Inside TUI)
@@ -46,9 +48,9 @@ description = "Open Modman (Plugin Manager)"
 ## Standalone Usage
 
 ```sh
-node bin/modman.mjs        # interactive TUI
-node bin/modman.mjs --once # print installed plugins summary
-node bin/modman.mjs --once --json
+node bin/plugman.mjs        # interactive TUI
+node bin/plugman.mjs --once # print installed plugins summary
+node bin/plugman.mjs --once --json
 ```
 
 ## License
