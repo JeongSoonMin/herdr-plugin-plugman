@@ -23,11 +23,13 @@ herdr plugin install JeongSoonMin/herdr-plugin-plugman
 
 ```toml
 [[keys.command]]
-key = "prefix+x"
+key = "prefix+shift+e"
 type = "plugin_action"
 command = "jeongsoonmin.plugman.open"
 description = "Open Plugman (Plugin Manager)"
 ```
+
+> Note: `herdr plugin install` does not automatically register keybindings. After adding the block above to `~/.config/herdr/config.toml`, run `herdr server reload-config` (or press `prefix+shift+r`), or invoke directly without a keybinding via `herdr plugin action invoke jeongsoonmin.plugman.open`.
 
 ## Keybindings (Inside TUI)
 
